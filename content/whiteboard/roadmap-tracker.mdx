@@ -1,0 +1,29 @@
+---
+rfc: "RFC-008"
+title: "Roadmap Tracker — Learning Streak Coach"
+brief: "Turns a learning roadmap into a daily habit: it estimates the plan around your real weekday and weekend time slots, nudges you before study time, keeps your streak, and falls back to a 5-minute quiz on your own notes on the days you can't."
+description: "Learning tracker and journal with motivation design built in, developed with AI-DLC and Spec Kit."
+what:
+  - "Paste a roadmap, a goal and a target date — the app breaks it into stations and missions with estimated durations and tells you if the date is achievable and what would make it so"
+  - "A per-roadmap learning plan policy: e.g. 30 min on working weekdays, 60 min on weekends, a monthly skip allowance, and a streak rule you choose"
+  - "Daily loop: a nudge before your slot, then start, 10 minutes, later, another day or can't today — followed by a short journal note and one small win reflected back"
+  - "Streak that is persistent but kind: best streak and kept-days % always shown, a 5-minute quiz floor built from your own notes keeps the streak on hard days, and a dashboard per roadmap"
+why:
+  - "Roadmaps are easy to collect and hard to finish — what's missing is the plan around real life and a gentle push to show up every day"
+  - "Habit design is grounded in behaviour science, not gamification: Fogg's B=MAP, implementation intentions, Self-Determination Theory, the progress principle and the fresh-start effect"
+  - "Milestone badges only — no points for everything — to avoid the overjustification effect; a miss is framed as 'never miss twice', never as shame"
+  - "Also a deliberate exercise in disciplined AI-assisted delivery: requirements, gates and an audit trail before any code"
+how:
+  - "Process: AI-DLC (inception with human approval gates and an audit log) combined with Spec Kit (constitution → spec → clarify → plan → tasks → test-first implement); every requirement is traced to a unit of work"
+  - "Planned stack: FastAPI + Pydantic v2 + SQLAlchemy 2 on Postgres (Supabase), a Vite + React + TanStack Query mobile-first PWA, one container on Fly.io"
+  - "Hexagonal core: pure, property-tested domain functions (slot suggester, day-type resolver, estimator, plan operations) behind ports for the LLM, clock and messaging channel — Telegram first for nudges"
+  - "Claude with schema-validated structured outputs does the roadmap breakdown and plain-words plan changes, with a NullLLM fallback so everything works by hand when AI is down; a per-roadmap cost ledger enforces a hard budget cap"
+  - "Status: inception and the first unit (roadmap-to-plan) are specified and approved; the technical plan is drafted and awaiting approval, and implementation has not started yet"
+sector: "Learning / Habit Tech"
+date: "2026-12"
+status: "In Progress"
+statusColor: "blue"
+stack: ["Python", "FastAPI", "Postgres", "Supabase", "React", "TypeScript", "Claude API", "Telegram Bot", "Spec Kit", "AI-DLC"]
+images: []
+videos: []
+---

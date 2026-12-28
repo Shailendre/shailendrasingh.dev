@@ -1,0 +1,31 @@
+---
+rfc: "RFC-007"
+title: "QuarantineMail — Gmail Declutter"
+brief: "Human-in-the-loop AI inbox triage that runs inside your own Google account. Claude sorts new mail into labels and quarantines likely junk — and nothing is ever trashed without your sign-off."
+description: "Gmail triage on Google Apps Script with Claude, built as a reference pattern for human-in-the-loop agents on high-stakes personal data."
+what:
+  - "Scheduled Apps Script agent that sorts new Gmail threads into real labels (Receipts, Newsletters, Promotions, …) and moves likely junk into a review-only quarantine label"
+  - "Nothing reaches Trash until you add AI/Approve-Delete, or opt a label into retention (trashAfterDays) — which always shows an AI/Expiring-Soon warning one run earlier"
+  - "Teach it by labelling: AI/Mark/Junk, Keep or any category becomes a learned sender or domain rule, applied instantly and to every future email"
+  - "Deployable by anyone with three files — target, policy (labels written as plain-English filters) and schedule — plus an optional backfill profile for a big old Inbox"
+why:
+  - "Inbox triage is exactly the kind of repetitive, low-judgment work an LLM is good at — but a wrong delete is permanent, so most tools are too scary to trust"
+  - "Wanted a concrete reference for human-in-the-loop AI on high-stakes personal data: the model proposes, the human disposes"
+  - "Running inside your own Google account means no third-party server ever holds your mail, and the API key lives only in Script Properties"
+  - "Spec-driven from day one: a written constitution makes the safety rules the thing every feature is checked against"
+how:
+  - "TypeScript engine bundled with esbuild and pushed to Apps Script with clasp; all Gmail access goes through a MailProvider interface so the pipeline is testable and portable"
+  - "Fixed pipeline order: guardrails (starred, important, contacts, replied-to, allowlist) → learned rules → policy filters → Claude Haiku. Protected threads never reach the LLM"
+  - "Claude only sees From, Subject, list headers and a 500-character snippet with links stripped; low confidence, refusals and API errors route to AI/Needs-Review, never to junk"
+  - "English filters are compiled to Gmail queries once at deploy time with Claude Opus, saved to a reviewable filters.lock.json, and run as plain searches afterwards — no model call at run time"
+  - "Backfill uses the Message Batches API at half price, walking the Inbox newest-to-oldest in date windows, with its own dry-run switch"
+  - "Every run logs a run ID, counters and metrics (junk precision, inbox reduction, estimated cost); dry run is on by default; any error sends one alert email. Vitest suite runs the whole pipeline against an in-memory Gmail fake"
+sector: "AI Automation / Productivity"
+date: "2026-12"
+status: "Done"
+statusColor: "green"
+stack: ["TypeScript", "Google Apps Script", "Gmail API", "Claude API", "Message Batches", "clasp", "esbuild", "Vitest", "Spec Kit"]
+github: "https://github.com/Shailendre/gmail-declutter"
+images: []
+videos: []
+---
