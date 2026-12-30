@@ -38,4 +38,14 @@ export type WhiteboardIdeaMeta = {
   github?: string
   images: string[]
   videos: string[]
+  featured?: boolean
+  stages?: { name: string; note: string }[]
+  stackWhy?: { name: string; why: string }[]
+  alternatives?: { title: string; text: string }[]
+  cost?: {
+    total: string
+    perUnit?: string
+    note?: string
+    items: { item: string; note?: string; amount: string }[]
+  }
 }

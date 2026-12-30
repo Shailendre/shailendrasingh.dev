@@ -27,4 +27,36 @@ stack: ["Python", "Claude API", "Playwright", "FastAPI", "Next.js", "SQLAlchemy"
 github: "https://github.com/Shailendre/job-agent"
 images: []
 videos: []
+featured: true
+stages:
+  - name: "1 Ingest"
+    note: "Gmail API reads labelled job-alert digests from LinkedIn, Glassdoor and Indeed."
+  - name: "2 Score"
+    note: "An LLM pass extracts listing URLs and ranks each role against my criteria."
+  - name: "3 Fill"
+    note: "Claude and Playwright map each form field to my stored profile."
+  - name: "4 Review"
+    note: "Staged applications wait in a dashboard until I approve or reject."
+stackWhy:
+  - name: "Claude API"
+    why: "Tool use lets the model drive the browser and read forms it has never seen."
+  - name: "Playwright"
+    why: "Controls Greenhouse, Lever, Workday and custom portals with different DOM conventions."
+  - name: "FastAPI"
+    why: "Small typed backend for the review dashboard endpoints."
+  - name: "Next.js"
+    why: "Review dashboard with approve and reject controls."
+  - name: "SQLAlchemy + Postgres"
+    why: "Tracks every application from drafted to submitted, rejected or interview."
+alternatives:
+  - title: "Autofill tools"
+    text: "Most stop at autofill and still need me to babysit every form. I wanted something that goes end to end."
+  - title: "Fully hands-off submit"
+    text: "Faster, but a wrong answer on a real application is expensive. Every application waits for a human click."
+# cost:   # add real figures to show the "Cost to run" section and the at-a-glance cost rows
+#   total: "$0 / mo"
+#   perUnit: "$0.00 per application"
+#   note: "Based on last month's bills."
+#   items:
+#     - { item: "Claude API", note: "model calls", amount: "$0.00" }
 ---

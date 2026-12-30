@@ -75,6 +75,16 @@ export function getAllWhiteboardIdeas(): WhiteboardIdeaMeta[] {
     github: d.github ? String(d.github) : undefined,
     images: Array.isArray(d.images) ? (d.images as string[]) : [],
     videos: Array.isArray(d.videos) ? (d.videos as string[]) : [],
+    featured: d.featured === true,
+    stages: Array.isArray(d.stages) ? (d.stages as WhiteboardIdeaMeta['stages']) : undefined,
+    stackWhy: Array.isArray(d.stackWhy) ? (d.stackWhy as WhiteboardIdeaMeta['stackWhy']) : undefined,
+    alternatives: Array.isArray(d.alternatives)
+      ? (d.alternatives as WhiteboardIdeaMeta['alternatives'])
+      : undefined,
+    cost:
+      d.cost && typeof d.cost === 'object'
+        ? (d.cost as WhiteboardIdeaMeta['cost'])
+        : undefined,
   })).sort((a, b) => a.rfc.localeCompare(b.rfc))
 }
 
